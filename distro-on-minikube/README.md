@@ -137,6 +137,7 @@ In this example, we are installing the distribution with the following options:
 
 - No CNI installation, minikube comes with a CNI by default
 - A single HAProxy Kubernetes Ingress Controller
+- cert-manager with Let's Encrypt and the HTTP-01 challenge for the certificates of the ingresses. HTTP-01 needs no DNS provider credentials, but Let's Encrypt must reach the cluster on port 80. If it cannot, use `solvers` to configure a DNS-01 challenge
 - Loki as storage for the logs
 - No gatekeeper installation
 - No velero and DR installation
@@ -221,6 +222,12 @@ To access the ingresses more easily via the browser, configure your local DNS to
     ```
 
 Now, you can reach the ingresses directly from your browser.
+
+> ⚠️ Your browser shows a certificate warning for each ingress. This is expected. Accept the warning to continue.
+>
+> HAProxy uses its default self-signed certificate, because Let's Encrypt cannot issue certificates for `demo.example.internal`. The tutorial keeps the Let's Encrypt configuration to show a production-like environment. With a real domain, cert-manager gets valid certificates.
+>
+> SD v1.36.1 has a [known issue](https://github.com/sighupio/distribution/issues/652) with HTTP-01 and HAProxy. To get valid certificates in this version, apply the workaround in the issue.
 
 > ℹ️ Note
 >
