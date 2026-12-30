@@ -59,7 +59,7 @@ cd getting-started/distro-on-minikube
     minikube   Ready    control-plane   9s    v1.36.5
     ```
 
-## Step 3 - Install furyctl
+## Step 2 - Install furyctl
 
 Install `furyctl` binary following the instructions in [furyctl's documentation][furyctl-installation].
 
@@ -285,7 +285,7 @@ Make sure to select a namespace that has pods running and then select one of tho
 
 Take a look around and test the other dashboards available.
 
-## Step 6 - Tear down
+## Step 5 - Tear down
 
 1. Delete the minikube cluster:
 
